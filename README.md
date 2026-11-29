@@ -7,6 +7,7 @@ A small, self-contained 2D Unity arcade game. Open this folder in Unity Hub with
 - Catch gold coins for 10 points each.
 - Avoid red bombs and don't let coins fall past you. You have three lives.
 - Survive for 60 seconds to finish the run.
+- Press **Space** or **Enter** to start, resume, or replay.
 - Move with **A/D** or **←/→**, or drag with the mouse or your finger.
 - Press **P** or **Esc** to pause. Best score is saved locally between sessions.
 

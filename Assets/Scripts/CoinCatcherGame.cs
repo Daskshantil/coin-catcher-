@@ -26,7 +26,6 @@ public class CoinCatcherGame : MonoBehaviour
     Sprite coinSprite, bombSprite;
     float elapsed, spawnClock, basketX;
     int score, lives = 3, best;
-    bool keyboardMove;
 
     void Start()
     {
@@ -38,6 +37,11 @@ public class CoinCatcherGame : MonoBehaviour
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Space))
+        {
+            if (mode == Mode.Ready || mode == Mode.Over) StartGame();
+            else if (mode == Mode.Paused) ResumeGame();
+        }
         if (mode != Mode.Playing) return;
         float dt = Time.deltaTime;
         elapsed += dt;
@@ -87,7 +91,7 @@ public class CoinCatcherGame : MonoBehaviour
     Text MakeText(string name,string value,int size,Vector2 anchor,Vector2 pivot,Vector2 pos,Vector2 dims,Color color,FontStyle style)
     {
         GameObject g=new GameObject(name,typeof(RectTransform),typeof(Text)); g.transform.SetParent(canvas.transform,false); RectTransform r=g.GetComponent<RectTransform>(); r.anchorMin=r.anchorMax=anchor; r.pivot=pivot; r.anchoredPosition=pos; r.sizeDelta=dims;
-        Text t=g.GetComponent<Text>(); t.text=value; t.font=Resources.GetBuiltinResource<Font>("Arial.ttf"); t.fontSize=size; t.fontStyle=style; t.color=color; t.alignment=TextAnchor.MiddleCenter; t.horizontalOverflow=HorizontalWrapMode.Wrap; t.verticalOverflow=VerticalWrapMode.Overflow; return t;
+        Text t=g.GetComponent<Text>(); t.text=value; t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); t.fontSize=size; t.fontStyle=style; t.color=color; t.alignment=TextAnchor.MiddleCenter; t.horizontalOverflow=HorizontalWrapMode.Wrap; t.verticalOverflow=VerticalWrapMode.Overflow; return t;
     }
     RectTransform MakeUIRect(string name,Vector2 anchor,Vector2 pivot,Vector2 pos,Vector2 dims,Color color)
     {
@@ -98,7 +102,7 @@ public class CoinCatcherGame : MonoBehaviour
         GameObject g=new GameObject(name,typeof(RectTransform),typeof(Image),typeof(Button)); g.transform.SetParent(name == "Play button" && overlay != null ? overlay.transform : canvas.transform,false);
         RectTransform r=g.GetComponent<RectTransform>(); r.anchorMin=r.anchorMax=anchor; r.pivot=pivot; r.anchoredPosition=pos; r.sizeDelta=dims;
         Image im=g.GetComponent<Image>(); im.color=new Color(.08f,.72f,.72f); Button b=g.GetComponent<Button>(); b.targetGraphic=im; b.onClick.AddListener(action);
-        GameObject tx=new GameObject("Label",typeof(RectTransform),typeof(Text)); tx.transform.SetParent(g.transform,false); RectTransform tr=tx.GetComponent<RectTransform>(); tr.anchorMin=Vector2.zero;tr.anchorMax=Vector2.one;tr.offsetMin=tr.offsetMax=Vector2.zero; Text t=tx.GetComponent<Text>(); t.text=label;t.font=Resources.GetBuiltinResource<Font>("Arial.ttf");t.fontSize=25;t.fontStyle=FontStyle.Bold;t.color=Color.white;t.alignment=TextAnchor.MiddleCenter; return g;
+        GameObject tx=new GameObject("Label",typeof(RectTransform),typeof(Text)); tx.transform.SetParent(g.transform,false); RectTransform tr=tx.GetComponent<RectTransform>(); tr.anchorMin=Vector2.zero;tr.anchorMax=Vector2.one;tr.offsetMin=tr.offsetMax=Vector2.zero; Text t=tx.GetComponent<Text>(); t.text=label;t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.fontSize=25;t.fontStyle=FontStyle.Bold;t.color=Color.white;t.alignment=TextAnchor.MiddleCenter; return g;
     }
     Sprite MakeDisc(Color outer,Color inner)
     {
@@ -134,10 +138,10 @@ public class CoinCatcherGame : MonoBehaviour
     Button GetButton(string name){return overlay.transform.Find(name).GetComponent<Button>();}
     void UpdateBasket(float dt)
     {
-        float h=Input.GetAxisRaw("Horizontal"); if(Mathf.Abs(h)>.1f){basketX+=h*8.8f*dt;keyboardMove=true;}
+        float h=Input.GetAxisRaw("Horizontal"); if(Mathf.Abs(h)>.1f){basketX+=h*8.8f*dt;}
         if(Input.GetKeyDown(KeyCode.Escape)||Input.GetKeyDown(KeyCode.P))PauseGame();
-        if(Input.GetMouseButton(0)){Vector3 p=cam.ScreenToWorldPoint(Input.mousePosition);basketX=Mathf.Lerp(basketX,p.x,Mathf.Clamp01(dt*16));keyboardMove=false;}
-        if(Input.touchCount>0){Vector3 p=cam.ScreenToWorldPoint(Input.GetTouch(0).position);basketX=Mathf.Lerp(basketX,p.x,Mathf.Clamp01(dt*16));keyboardMove=false;}
+        if(Input.GetMouseButton(0)){Vector3 p=cam.ScreenToWorldPoint(Input.mousePosition);basketX=Mathf.Lerp(basketX,p.x,Mathf.Clamp01(dt*16));}
+        if(Input.touchCount>0){Vector3 p=cam.ScreenToWorldPoint(Input.GetTouch(0).position);basketX=Mathf.Lerp(basketX,p.x,Mathf.Clamp01(dt*16));}
         basketX=Mathf.Clamp(basketX,-4.55f,4.55f);
         RectTransform rt=basket; float canvasWidth=((RectTransform)canvas.transform).rect.width; rt.anchoredPosition=new Vector2((basketX/FieldWidth+.5f)*canvasWidth,145);
     }
